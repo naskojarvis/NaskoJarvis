@@ -274,4 +274,8 @@ Add a function with `@tool()`, type hints and a docstring in `nasko/tools/`. Res
 - Wake word does nothing: use Chrome or Edge, allow the mic, or use the hotkey / power button.
 - Hotkey does nothing on Mac: allow Accessibility for your terminal. On Linux it needs an X session.
 - Volume fails on Windows: `pip install --upgrade pycaw comtypes`.
+
+## License
+MIT, see [LICENSE](LICENSE). You can use, change and share this code if you keep the copyright notice.
+
 # NaskoJarvis
