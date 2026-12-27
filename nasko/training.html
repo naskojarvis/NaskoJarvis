@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Training run</title>
+<style>body{margin:0;background:#10131f;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style><canvas id="c" width="960" height="600"></canvas>
+<script>
+// Nasko's practice game: run right, jump over blocks and gaps, collect coins, reach the flag.
+const c=document.getElementById('c').getContext('2d'),k={},G=470;let x,y,v,on,coins,taken,falls=0,won,started=false,cam=0,best=0;
+const blocks=[[560,44,46],[900,44,46],[1240,60,70],[1820,44,46],[1900,44,92],[2500,50,60],[2980,44,46],[3300,120,56]],gaps=[[1500,130],[2180,150],[2720,140]],gold=[430,585,760,1265,1565,1700,1920,2255,2400,2790,3120,3360],flag=3700;
+const reset=()=>{x=80;y=G-46;v=0;on=true;taken=new Set();coins=0;won=false};reset();
+onkeydown=e=>{k[e.key.toLowerCase()]=1;if(!started&&(e.key===' '||e.key==='Enter'))started=true;else if(won&&e.key==='Enter')reset();if(e.key===' ')e.preventDefault()};onkeyup=e=>delete k[e.key.toLowerCase()];onclick=()=>{started=true;if(won)reset()};
+const floor=(a,b)=>{const g=gaps.find(([p,w])=>a>p&&b<p+w);if(g)return 9999;let f=G;for(const [p,w,h] of blocks)if(b>p&&a<p+w)f=Math.min(f,G-h);return f};
+let last=performance.now();function step(t){const d=Math.min(2,(t-last)/16.7);last=t;
+ if(started&&!won){let m=((k.d||k.arrowright?1:0)-(k.a||k.arrowleft?1:0))*5.2*d;const wall=blocks.find(([p,w,h])=>x+36+m>p&&x+2+m<p+w&&y+46>G-h+1);if(wall)m=0;x=Math.max(0,x+m);if((k[' ']||k.w||k.arrowup)&&on){v=-14.5;on=false}v+=.72*d;y+=v*d;const f=floor(x+4,x+34)-46;if(y>=f&&v>=0&&y-v*d<=f+12){y=f;v=0;on=true}else on=false;
+  gold.forEach((p,i)=>{if(!taken.has(i)&&Math.abs(x+19-p)<34&&y<G-40&&y>G-210){taken.add(i);coins++}});if(y>640){falls++;reset()}if(x>flag)won=true;best=Math.max(best,x)}
+ cam=Math.max(0,x-260);c.fillStyle='#10131f';c.fillRect(0,0,960,600);c.fillStyle='#1b2136';for(let i=0;i<9;i++){const p=(i*180-cam*.3)%1620;c.beginPath();c.moveTo(p-60,G);c.lineTo(p+70,G-190);c.lineTo(p+200,G);c.fill()}
+ c.fillStyle='#39425e';let a=0;for(const [p,w] of [...gaps,[99999,0]]){c.fillRect(a-cam,G,p-a,130);a=p+w}c.fillStyle='#ff6f63';for(const [p,w,h] of blocks)c.fillRect(p-cam,G-h,w,h);c.fillStyle='#ffd640';gold.forEach((p,i)=>{if(!taken.has(i)){c.beginPath();c.arc(p-cam,G-120,12,0,7);c.fill()}});
+ c.fillStyle='#e6e9f0';c.fillRect(flag-cam,G-170,6,170);c.fillStyle='#5fe0a2';c.beginPath();c.moveTo(flag+6-cam,G-170);c.lineTo(flag+80-cam,G-142);c.lineTo(flag+6-cam,G-114);c.fill();c.fillStyle='#e4e9f1';c.fillRect(x-cam,y,38,46);c.fillStyle='#10131f';c.fillRect(x-cam+18,y+12,5,11);c.fillRect(x-cam+28,y+12,5,11);
+ c.fillStyle='#e6e9f0';c.font='600 24px system-ui';c.fillText(`Coins ${coins} of ${gold.length}    Falls ${falls}    Way ${Math.min(100,Math.round(x/flag*100))}%`,24,42);if(!started||won){c.font='700 44px system-ui';c.textAlign='center';c.fillText(won?'You reached the flag!':'Training run',480,190);c.font='500 22px system-ui';c.fillText(won?'Press Enter to run again':'Press Space to start. D or right arrow: run. Space: jump.',480,236);c.textAlign='left'}
+ document.title=`Way ${Math.round(x/flag*100)}% falls ${falls} coins ${coins}`;requestAnimationFrame(step)}requestAnimationFrame(step);
+</script></html>

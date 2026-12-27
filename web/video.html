@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nasko Video Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/video.css">
+</head>
+<body class="vs">
+<header class="vbar">
+  <button id="menu" class="icon" title="Your videos" aria-label="Your videos"><svg viewBox="0 0 24 24" class="line-icon"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <input id="title" aria-label="Title of the video" placeholder="No video open" disabled>
+  <div class="seg" id="formats" role="group" aria-label="Format"></div>
+  <span class="spacer"></span>
+  <span id="state" role="status"></span>
+  <button id="undo" class="icon" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24" class="line-icon"><path d="M4 9h10a5 5 0 0 1 0 10H9M8 5L4 9l4 4"/></svg></button>
+  <button id="play2" class="ghost">Open video</button>
+  <button id="export" class="primary">Make the video</button>
+</header>
+
+<div class="work">
+  <aside id="shelf">
+    <form id="idea"><textarea id="ideaText" rows="3" placeholder="A video about... Nasko writes it, finds photos and speaks it."></textarea>
+      <div class="row"><select id="ideaLen" aria-label="Length"><option value="20">20 seconds</option><option value="45" selected>45 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option></select>
+      <select id="ideaFmt" aria-label="Format"><option value="vertical">TikTok</option><option value="wide">YouTube</option><option value="square">Square</option></select></div>
+      <button class="primary" type="submit">Create it</button></form>
+    <div class="row two"><button id="blank" class="ghost">Empty video</button><button id="montage" class="ghost">Montage of my clips</button></div>
+    <div id="videos"></div>
+  </aside>
+
+  <main>
+    <div id="screen"><img id="still" alt="Preview" hidden><video id="movie" playsinline hidden></video>
+      <div id="blankNote"><h2>What should we make?</h2><p>Write an idea on the left, or start with an empty video and drop photos, clips or music here.</p></div>
+      <div id="work" hidden><b></b><span></span><div class="gbar"><i></i></div><button class="ghost">Stop</button></div></div>
+    <div class="transport"><button id="play" class="round" title="Play (space)" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><span id="time">0:00 / 0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"></div>
+    <div id="line" aria-label="Scenes"></div>
+    <form id="ask"><input id="wish" placeholder="Tell Nasko what to change, for example: more exciting music, scene 2 needs a photo of the river" aria-label="What should change?"><button class="primary">Change it</button></form>
+  </main>
+
+  <aside id="side">
+    <div class="tabs" role="tablist"><button role="tab" data-t="scene" aria-selected="true">Scene</button><button role="tab" data-t="film" aria-selected="false">Whole video</button></div>
+    <div id="scene"></div><div id="film" hidden></div>
+  </aside>
+</div>
+
+<dialog id="photoDlg"><h3>Find a photo</h3><form id="photoForm"><input id="photoQ" placeholder="What should it show? English words work best" aria-label="Search"><button class="primary">Search</button></form><div id="photoGrid"></div><div class="row"><button id="photoOwn" type="button">Take one of mine</button><button id="photoNo" type="button">Close</button></div></dialog>
+<dialog id="sure"><h3>Delete this?</h3><p></p><div class="row"><button value="no">Cancel</button><button value="yes" class="primary">Delete</button></div></dialog>
+<input type="file" id="file" hidden multiple accept="image/*,video/*,audio/*">
+<div id="toasts" role="status"></div>
+<script src="/static/video.js"></script>
+</body>
+</html>

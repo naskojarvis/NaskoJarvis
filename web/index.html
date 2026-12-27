@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NaskoJarvis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-state="offline">
+
+<!-- Wake screen: browsers need one click before they allow the mic and sound -->
+<div id="boot">
+  <div class="bootface"><canvas id="bootOrb" width="360" height="360"></canvas><img src="/api/avatar.png" alt="" width="120" height="120"></div>
+  <h1>NaskoJarvis</h1>
+  <p id="bootMsg">Your PC, on voice command.</p>
+  <button id="wakeBtn" class="primary">Wake Nasko</button>
+  <p class="fine">Click once so your browser allows the microphone. After that, just say "Hey Nasko".</p>
+</div>
+
+<header class="bar">
+  <div class="brand"><img class="face" src="/api/avatar.png" alt="" width="30" height="30"><strong>NaskoJarvis</strong></div>
+  <div class="pill" id="statePill"><i></i><span id="stateText">Offline</span></div>
+  <div class="pill" id="musicPill" hidden><button type="button" data-a="previous" title="Previous" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button type="button" data-a="play_pause" title="Play or pause" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M6 4.500h4v15H6zM14 4.500h4v15h-4z"/></svg></button><button type="button" data-a="next" title="Next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button><span id="musicName"></span></div>
+  <button class="pill rec-pill" id="watchPill" title="Nasko sees your screen. Click to stop." hidden><i></i><span>Watching your screen</span></button>
+  <div class="pill rec-pill" id="recPill" hidden><i></i><span>Recording</span></div>
+  <div class="spacer"></div>
+  <button id="findBtn" class="find" title="Search everything (Ctrl+K)"><svg viewBox="0 0 24 24" class="line-icon"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4 4"/></svg><span>Search tools, apps or ask</span><kbd>Ctrl K</kbd></button>
+  <div class="spacer"></div>
+  <time id="clock" aria-label="Time"></time>
+  <button id="sleepToggle" class="icon" title="Wake or sleep Nasko" aria-label="Wake or sleep Nasko">
+    <svg viewBox="0 0 24 24"><path d="M11 3h2v10h-2V3Zm6.4 2.6 1.4 1.4A8 8 0 1 1 5.2 7l1.4-1.4a6 6 0 1 0 10.8 0Z"/></svg>
+  </button>
+  <button id="muteBtn" class="icon" title="Mute microphone (M)" aria-pressed="false" aria-label="Mute microphone">
+    <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/><path class="slash" d="M4 4l16 16"/></svg>
+  </button>
+  <button id="buddyBtn" class="icon" title="Show little Nasko on the desktop" aria-label="Show little Nasko on the desktop">
+    <svg viewBox="0 0 24 24"><path d="M11 2h2v3h5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-1v3h-3v-3h-4v3H7v-3H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5Zm-5 6v5h12V8Zm2 1h2v3H8Zm6 0h2v3h-2Z"/></svg>
+  </button>
+  <button id="calmBtn" class="icon" title="Hide or show the panels" aria-label="Hide or show the panels">
+    <svg viewBox="0 0 24 24" class="line-icon"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
+  <button id="miniBtn" class="icon" title="Pop out the floating window" aria-label="Pop out floating window">
+    <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM13 10h5v5M18 10l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button id="settingsBtn" class="icon" title="Settings" aria-label="Settings">
+    <svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>
+  </button>
+</header>
+
+<main class="grid">
+  <aside class="col left">
+    <section class="panel" id="todayPanel">
+      <h2 id="hello">Today</h2>
+      <ul id="plan" class="plan"></ul>
+      <div id="goalBox"></div>
+    </section>
+
+    <section class="panel" id="timerPanel" hidden>
+      <h2>Timers</h2>
+      <ul id="timers"></ul>
+    </section>
+
+    <section class="panel" id="sysPanel">
+      <h2>This computer</h2>
+      <div class="rings">
+        <div class="ring" data-k="cpu"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="on" cx="22" cy="22" r="18"/></svg><b>--</b><label>CPU</label></div>
+        <div class="ring" data-k="ram"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="on" cx="22" cy="22" r="18"/></svg><b>--</b><label>Memory</label></div>
+        <div class="ring" data-k="disk"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="on" cx="22" cy="22" r="18"/></svg><b>--</b><label>Disk</label></div>
+        <div class="ring" data-k="battery" hidden><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="on" cx="22" cy="22" r="18"/></svg><b>--</b><label>Battery</label></div>
+      </div>
+      <canvas id="spark" width="260" height="40" aria-label="Processor history"></canvas>
+      <div class="net"><span>Down <b id="netDown">0 KB/s</b></span><span>Up <b id="netUp">0 KB/s</b></span></div>
+    </section>
+
+    <section class="panel" id="usagePanel">
+      <h2>Gemini today <span id="usageTotal"></span></h2>
+      <div id="usageBars" class="days" aria-hidden="true"></div>
+      <ul id="usageList" class="usage"></ul>
+    </section>
+  </aside>
+
+  <section class="stage">
+    <canvas id="hud"></canvas>
+    <div class="readout">
+      <div id="stateLine">Say something to begin</div>
+      <p id="caption" aria-live="polite"></p>
+    </div>
+    <div class="switches" id="switches" role="group" aria-label="Quick switches"></div>
+    <div id="building" class="building" role="status" hidden><div><b></b><span></span></div><div class="gbar"><i></i></div></div>
+    <div id="preview" class="preview" hidden>
+      <header>
+        <div class="ptitle"><b id="previewTitle"></b><span id="previewState"></span></div>
+        <button id="previewPick" class="icon" aria-pressed="false" title="Click something in the page to change only that" aria-label="Click something in the page to change only that"><svg viewBox="0 0 24 24" class="line-icon"><path d="M5 4l6 15 2-6 6-2z"/></svg></button>
+        <button id="previewSave" class="icon" title="Save as PowerPoint or PDF" aria-label="Save as PowerPoint or PDF"><svg viewBox="0 0 24 24" class="line-icon"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button>
+        <button id="previewPhone" class="icon" aria-pressed="false" title="See it as on a phone" aria-label="See it as on a phone"><svg viewBox="0 0 24 24" class="line-icon"><path d="M7 3h10v18H7zM11 18h2"/></svg></button>
+        <button id="previewOlder" class="icon" title="Go back to the version before" aria-label="Go back to the version before"><svg viewBox="0 0 24 24" class="line-icon"><path d="M4 9h10a5 5 0 0 1 0 10H9M8 5L4 9l4 4"/></svg></button>
+        <button id="previewReload" class="icon" title="Reload" aria-label="Reload"><svg viewBox="0 0 24 24" class="line-icon"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 3v5h-5"/></svg></button>
+        <button id="previewOpen" class="icon" title="Open in the browser" aria-label="Open in the browser"><svg viewBox="0 0 24 24" class="line-icon"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></button>
+        <button id="previewClose" class="icon" title="Close" aria-label="Close preview"><svg viewBox="0 0 24 24" class="line-icon"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <div class="pbody"><iframe id="previewFrame" sandbox="allow-scripts allow-modals" title="Preview"></iframe></div>
+      <div id="previewSaveAs" class="saveas" hidden><button data-to="pptx">PowerPoint</button><button data-to="pdf">PDF</button></div>
+      <form id="previewFix" autocomplete="off"><button type="button" id="picked" class="picked" title="Change the whole page instead" hidden></button><input id="previewWish" type="text" placeholder="What should change? For example: bigger photos, or it still doesn't work" aria-label="What should change?"><button class="primary" type="submit">Change it</button></form>
+    </div>
+  </section>
+
+  <aside class="col right">
+    <section class="panel grow tabbed">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="chat" aria-selected="true">Chat</button>
+        <button role="tab" data-tab="activity" aria-selected="false">Activity<i id="busyDot" hidden></i></button>
+        <button role="tab" data-tab="projects" aria-selected="false">Projects</button>
+        <button role="tab" data-tab="tools" aria-selected="false">Tools</button>
+      </div>
+      <div class="tabview" data-view="chat">
+        <div id="log" class="log" aria-live="polite">
+          <p class="empty">Talk to Nasko, or type below. Typing works while he sleeps too.</p>
+        </div>
+        <div id="typing" class="typing" hidden><img src="/api/avatar.png" alt="" width="22" height="22"><span></span><span></span><span></span></div>
+      </div>
+      <div class="tabview" data-view="activity" hidden>
+        <ul id="toolFeed" class="feed"><li class="empty">What Nasko does on your PC appears here.</li></ul>
+      </div>
+      <div class="tabview" data-view="projects" hidden><div id="gallery" class="gallery"></div></div>
+      <div class="tabview" data-view="tools" hidden>
+        <input id="toolSearch" type="search" placeholder="Search tools" aria-label="Search tools">
+        <div id="toolList" class="toollist"></div>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<footer class="dock">
+  <nav id="appDock" aria-label="Nasko apps"></nav>
+  <div class="chips" id="chips"></div>
+  <form id="textForm" autocomplete="off">
+    <input id="textIn" type="text" placeholder="Message Nasko, or just speak" aria-label="Type a command">
+    <button class="primary" type="submit">Send</button>
+  </form>
+</footer>
+
+<dialog id="confirm">
+  <h3>Nasko needs your OK</h3>
+  <p id="confirmText"></p>
+  <div class="countdown"><div id="confirmBar"></div></div>
+  <div class="row">
+    <button id="denyBtn">Deny</button>
+    <button id="allowBtn" class="primary">Allow</button>
+  </div>
+</dialog>
+
+<aside id="settings" hidden>
+  <div class="sheet">
+    <header><h3>Settings</h3><button class="icon" id="closeSettings" aria-label="Close settings">&times;</button></header>
+
+    <h4>Voice and look</h4>
+    <label class="field">Voice
+      <select id="voiceSel"></select>
+      <small>Applies the next time Nasko wakes up.</small>
+    </label>
+    <label class="field">Theme
+      <select id="themeSel">
+        <option value="arc">Graphite (dark)</option><option value="ocean">Ocean (blue)</option><option value="stark">Stark (red and gold)</option>
+        <option value="matrix">Matrix (green)</option><option value="violet">Violet</option><option value="day">Daylight (light)</option>
+      </select>
+    </label>
+    <div class="field"><label for="accentSel">Your own colour</label>
+      <div class="accent"><input type="color" id="accentSel" value="#e4e9f1"><button id="accentReset" type="button">Use the theme's colour</button></div>
+    </div>
+    <label class="check"><input type="checkbox" id="optCaptions" checked> Live captions under the orb</label>
+
+    <hr><h4>Microphone</h4>
+    <label class="field">Input device
+      <select id="micSel"></select>
+      <small class="hint">Pick your real mic or headset here. Windows often defaults to a webcam or monitor mic that hears badly.</small>
+    </label>
+    <label class="field">Mic boost <b id="micGainVal">1.0x</b>
+      <input type="range" id="micGain" min="0.5" max="4" step="0.1" value="1">
+      <small class="hint">Raise it if Nasko says he can't hear you. If the ring in the middle looks maxed out while you talk, lower it.</small>
+    </label>
+
+    <hr><h4>Waking up</h4>
+    <label class="check"><input type="checkbox" id="optWake" checked> Wake word while in standby</label>
+    <label class="field">Wake words (comma separated)
+      <input type="text" id="wakeWords" placeholder="hey nasko, jarvis">
+      <small id="wakeNote">Uses your browser's speech service (Chrome or Edge), so standby audio goes to Google or Microsoft for recognition. Nothing goes to Gemini until he wakes.</small>
+    </label>
+    <label class="field">Go to standby after (minutes quiet, 0 = never)
+      <input type="number" id="idleMin" min="0" max="120">
+    </label>
+    <label class="check"><input type="checkbox" id="optPtt"> Hold-to-talk only: mic is muted unless <span class="kbd" id="hotkeyName">ctrl+alt+space</span> is held</label>
+    <small class="hint">The hotkey works system-wide, even when this window is hidden.</small>
+    <label class="check" id="autostartRow"><input type="checkbox" id="optAutostart"> Start with my computer (in the tray)</label>
+
+    <div id="phoneBox" hidden>
+      <hr><h4>Use Nasko from your phone</h4>
+      <div class="qr"><div id="qr"></div><p>PIN <b id="pin"></b></p><small id="phoneUrl"></small></div>
+      <small class="hint">Same Wi-Fi only. Your phone will warn about the certificate once. Accept it, then enter the PIN.</small>
+    </div>
+    <small class="hint" id="phoneOff" hidden>To open Nasko on your phone, set REMOTE_ACCESS=true in .env and restart.</small>
+
+    <div class="about" id="about"></div>
+    <button id="sleepBtn" class="danger">Put Nasko to sleep and stop the mic</button>
+  </div>
+</aside>
+
+<dialog id="palette" aria-label="Search">
+  <input id="palIn" type="text" placeholder="Search tools and apps, or ask anything" aria-label="Search" autocomplete="off" spellcheck="false">
+  <ul id="palList" role="listbox"></ul>
+</dialog>
+
+<video id="camPreview" playsinline muted></video>
+<div id="windows"></div>
+<div id="toasts" role="status"></div>
+
+<script src="/static/icons.js"></script>
+<script src="/static/windows.js"></script>
+<script src="/static/audio.js"></script>
+<script src="/static/wake.js"></script>
+<script src="/static/hud.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/extras.js"></script>
+<script src="/static/studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nasko's Room</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/room.css">
+</head>
+<body class="rm">
+<nav aria-label="Nasko's room">
+  <img src="/api/avatar.png" alt="" width="64" height="64">
+  <button data-t="now" aria-current="page">Now</button>
+  <button data-t="games">Games</button>
+  <button data-t="learned">Learned</button>
+  <button data-t="phone">Phone</button>
+  <button data-t="health">Health</button>
+  <button data-t="settings">Settings</button>
+</nav>
+<main id="pane" tabindex="-1"></main>
+<div id="msg" role="status" hidden></div>
+<script src="/static/room.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play with Nasko</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/arcade.css">
+</head>
+<body class="ar">
+<section id="menu">
+  <div class="hello"><img src="/api/avatar.png" alt="" width="88" height="88"><div><h1>Play with Nasko</h1><p id="mood">He remembers how you play and adjusts.</p></div></div>
+  <div id="games"></div>
+</section>
+<section id="game" hidden>
+  <header><button id="back" class="ghost">‹ Games</button><h2 id="title"></h2><div id="score" aria-live="polite"></div><button id="pause" class="ghost">Pause</button></header>
+  <div id="field"><canvas id="c"></canvas><div id="over" hidden><h3></h3><p></p><button class="primary" id="again">Play again</button></div></div>
+  <footer><p id="talk" aria-live="polite"></p><p id="help"></p></footer>
+</section>
+<script src="/static/arcade.js"></script>
+</body>
+</html>

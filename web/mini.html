@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nasko mini</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/mini.css">
+</head>
+<body class="mini" data-state="offline">
+<div id="miniGrip" title="Drag to move (desktop window)"></div>
+<header class="mbar">
+  <span class="mark"></span><strong>Nasko</strong>
+  <span class="spacer"></span>
+  <button id="mExpand" class="micon" title="Open the full window" aria-label="Open full window">⤢</button>
+</header>
+
+<div id="mBoot">
+  <canvas id="mBootOrb" width="200" height="200"></canvas>
+  <button id="mWake" class="primary">Wake Nasko</button>
+  <p class="fine">One tap lets the browser use the mic.</p>
+</div>
+
+<main id="mStage" hidden>
+  <canvas id="mHud"></canvas>
+  <div id="mState">Standby</div>
+  <p id="mCap" aria-live="polite"></p>
+</main>
+
+<footer class="mdock" hidden id="mFoot">
+  <button id="mMute" class="micon" title="Mute (M)" aria-pressed="false" aria-label="Mute">
+    <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/><path class="slash" d="M4 4l16 16"/></svg>
+  </button>
+  <form id="mForm" autocomplete="off"><input id="mIn" type="text" placeholder="Type to Nasko" aria-label="Type"></form>
+  <button id="mSleep" class="micon" title="Sleep" aria-label="Sleep">
+    <svg viewBox="0 0 24 24"><path d="M11 3h2v10h-2V3Zm6.4 2.6 1.4 1.4A8 8 0 1 1 5.2 7l1.4-1.4a6 6 0 1 0 10.8 0Z"/></svg>
+  </button>
+</footer>
+
+<div id="mToasts" role="status"></div>
+<script src="/static/audio.js"></script>
+<script src="/static/wake.js"></script>
+<script src="/static/hud.js"></script>
+<script src="/static/mini.js"></script>
+</body>
+</html>

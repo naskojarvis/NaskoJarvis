@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Nasko Music</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/player.css">
+</head>
+<body class="mp">
+<div id="glow" aria-hidden="true"></div>
+<header>
+  <form id="find" role="search">
+    <svg viewBox="0 0 24 24" class="line-icon"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg>
+    <input id="q" placeholder="A song, artist, station or podcast" aria-label="Search" autocomplete="off">
+  </form>
+  <div class="seg" id="kinds" role="group" aria-label="What to search">
+    <button data-k="songs" aria-pressed="true">Songs</button><button data-k="videos">Videos</button><button data-k="radio">Radio</button><button data-k="podcasts">Podcasts</button><button data-k="mine">My files</button>
+  </div>
+</header>
+<main>
+  <section id="stage" aria-label="Now playing">
+    <div id="screen">
+      <div id="yt"></div>
+      <canvas id="wave" hidden></canvas>
+      <video id="own" hidden playsinline></video>
+      <div id="idle"><h1>What do you want to hear?</h1><p>Say "play" and the song, or search here.</p><div id="starts"></div></div>
+    </div>
+    <div id="about"><div><h2 id="name"></h2><p id="who"></p></div><button id="like" class="round" aria-label="Like" title="Like (L)" hidden><svg viewBox="0 0 24 24" class="line-icon"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.500A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></div>
+  </section>
+  <aside>
+    <div class="tabs" role="tablist"><button role="tab" data-t="queue" aria-selected="true">Up next</button><button role="tab" data-t="found" aria-selected="false">Search</button><button role="tab" data-t="lists" aria-selected="false">Playlists</button></div>
+    <div id="pane" tabindex="-1"></div>
+  </aside>
+</main>
+<footer>
+  <div class="keys">
+    <button id="shuffle" class="small" title="Shuffle (S)" aria-label="Shuffle"><svg viewBox="0 0 24 24" class="line-icon"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
+    <button id="prev" title="Previous (P)" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button id="play" title="Play or pause (Space)" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></svg></button>
+    <button id="next" title="Next (N)" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
+    <button id="repeat" class="small" title="Repeat (R)" aria-label="Repeat"><svg viewBox="0 0 24 24" class="line-icon"><path d="M4 11V9a3 3 0 0 1 3-3h13M17 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H4M7 21l-3-3 3-3"/></svg><i></i></button>
+  </div>
+  <div class="time"><span id="t0">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="t1">0:00</span></div>
+  <div class="right">
+    <button id="endless" class="small" title="Go on with similar songs" aria-label="Go on with similar songs"><svg viewBox="0 0 24 24" class="line-icon"><path d="M7 8a4 4 0 1 0 0 8c4 0 6-8 10-8a4 4 0 1 1 0 8c-4 0-6-8-10-8z"/></svg></button>
+    <svg viewBox="0 0 24 24" class="line-icon" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 8a6 6 0 0 1 0 8"/></svg>
+    <input id="vol" type="range" min="0" max="100" value="80" aria-label="Volume of the music">
+  </div>
+</footer>
+<div id="msg" role="status" hidden></div>
+<dialog id="pick"><h2>Add to a playlist</h2><div id="pickList"></div><form method="dialog" id="pickNew"><input id="pickName" placeholder="Name of a new playlist" maxlength="60" aria-label="Name of a new playlist"><div class="row"><button value="no" type="button" id="pickNo">Cancel</button><button class="primary">Make it</button></div></form></dialog>
+<script src="/static/player.js"></script>
+</body>
+</html>

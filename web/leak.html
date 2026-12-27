@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NaskoJarvis - leaked password check</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  body { grid-template-rows: none; display: grid; place-content: center; padding: 26px; overflow: auto; }
+  main { width: min(420px, 86vw); display: grid; gap: 14px; }
+  h1 { font-size: 21px; } p { margin: 0; color: var(--dim); }
+  form { display: flex; gap: 8px; } input { flex: 1; min-width: 0; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  #out { min-height: 3em; color: var(--text); font-size: 16px; } #out.bad { color: var(--coral); } #out.good { color: var(--ok); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Is this password in a leak?</h1>
+  <form id="f" autocomplete="off"><input id="p" type="password" placeholder="Type a password" aria-label="Password" autofocus><button class="primary">Check</button></form>
+  <p id="out" role="status"></p>
+  <p><small>The password stays in this window. It is scrambled here, and only the first 5 characters of the result are looked up at haveibeenpwned.com. Nothing is saved, and Nasko and Gemini never see it.</small></p>
+</main>
+<script>
+document.documentElement.dataset.theme = (() => { try { return JSON.parse(localStorage.getItem('nasko.theme')) || 'arc'; } catch { return 'arc'; } })();
+const out = document.getElementById('out'), box = document.getElementById('p');
+document.getElementById('f').onsubmit = async (e) => {
+  e.preventDefault();
+  const word = box.value; if (!word) return;
+  out.className = ''; out.textContent = 'Checking...';
+  try {
+    const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(word)))].map((b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+    const r = await fetch('/api/leak/' + hash.slice(0, 5));
+    if (!r.ok) throw new Error();
+    const n = parseInt((await r.json()).endings[hash.slice(5)] || '0', 10);
+    out.className = n ? 'bad' : 'good';
+    out.textContent = n ? `Yes. It was found ${n.toLocaleString()} times in leaks. Change it everywhere you use it.` : 'Not found in any known leak. Still, use a different password for every site.';
+  } catch { out.className = 'bad'; out.textContent = "I couldn't check. Is the internet working?"; }
+  box.value = '';
+};
+</script>
+</body>
+</html>
